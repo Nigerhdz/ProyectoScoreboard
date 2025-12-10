@@ -1,0 +1,120 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ProyectoScoreboard.MainPage"
+             BackgroundColor="#0D0D0D">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="25">
+
+        <Label Text="Marcador"
+               FontSize="40"
+               FontAttributes="Bold"
+               TextColor="White"
+               HorizontalOptions="Center"
+               Margin="0,10"/>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="25">
+
+            <!-- TEAM A -->
+            <Frame Grid.Column="0"
+                   BackgroundColor="#1E1E1E"
+                   Padding="20"
+                   CornerRadius="25"
+                   HasShadow="True">
+
+                <VerticalStackLayout Spacing="20" HorizontalOptions="Center">
+
+                    <Image Source="teama.png"
+                           HeightRequest="110"
+                           WidthRequest="110"/>
+
+                    <Label Text="Equipo A"
+                           FontSize="28"
+                           TextColor="#FF5252"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+
+                    <Label Text="{Binding PuntosA}"
+                           FontSize="100"
+                           TextColor="#FF5252"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                        <Button Text="-1"
+                                BackgroundColor="#8E0000"
+                                TextColor="White"
+                                FontSize="30"
+                                CornerRadius="20"
+                                Clicked="RestarA"/>
+                        <Button Text="+1"
+                                BackgroundColor="#FF5252"
+                                TextColor="White"
+                                FontSize="30"
+                                CornerRadius="20"
+                                Clicked="SumarA"
+                                Grid.Column="1"/>
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- TEAM B -->
+            <Frame Grid.Column="1"
+                   BackgroundColor="#1E1E1E"
+                   Padding="20"
+                   CornerRadius="25"
+                   HasShadow="True">
+
+                <VerticalStackLayout Spacing="20" HorizontalOptions="Center">
+
+                    <Image Source="teamb.png"
+                           HeightRequest="110"
+                           WidthRequest="110"/>
+
+                    <Label Text="Equipo B"
+                           FontSize="28"
+                           TextColor="#2196F3"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+
+                    <Label Text="{Binding PuntosB}"
+                           FontSize="100"
+                           TextColor="#2196F3"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                        <Button Text="-1"
+                                BackgroundColor="#004C8C"
+                                TextColor="White"
+                                FontSize="30"
+                                CornerRadius="20"
+                                Clicked="RestarB"/>
+                        <Button Text="+1"
+                                BackgroundColor="#2196F3"
+                                TextColor="White"
+                                FontSize="30"
+                                CornerRadius="20"
+                                Clicked="SumarB"
+                                Grid.Column="1"/>
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Frame>
+
+        </Grid>
+
+        <Button Text="REINICIAR PARTIDO"
+                BackgroundColor="#333333"
+                TextColor="White"
+                FontSize="26"
+                CornerRadius="30"
+                HeightRequest="70"
+                Margin="0,30,0,10"
+                Grid.Row="2"
+                Clicked="Reiniciar"/>
+
+    </Grid>
+
+</ContentPage>
